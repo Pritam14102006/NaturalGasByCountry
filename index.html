@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natural Gas Reserves Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <main class="dashboard">
+    <header class="hero card reveal">
+      <div>
+        <p class="eyebrow">LinkedIn-ready live dashboard</p>
+        <h1>Ranked Natural Gas Reserves by Country</h1>
+        <p class="subhead">
+          Proven reserves from Visual Capitalist (Energy Institute data), shown in a modern, light-theme format for easy sharing.
+        </p>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-box">
+          <span>Published</span>
+          <strong>January 19, 2026</strong>
+        </div>
+        <div class="meta-box">
+          <span>Last updated</span>
+          <strong id="live-time">--</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls card reveal">
+      <div class="field">
+        <label for="searchInput">Search country</label>
+        <input id="searchInput" type="text" placeholder="Type country name...">
+      </div>
+      <div class="field">
+        <label for="regionSelect">Region filter</label>
+        <select id="regionSelect"></select>
+      </div>
+      <div class="field">
+        <label for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="reserve_desc">Reserves: High to Low</option>
+          <option value="reserve_asc">Reserves: Low to High</option>
+          <option value="rank_asc">Rank: Low to High</option>
+          <option value="country_asc">Country: A to Z</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="unitToggle">Unit</label>
+        <select id="unitToggle">
+          <option value="tcf">Trillion cubic feet (Tcf)</option>
+          <option value="tcm">Trillion cubic meters (Tcm)</option>
+        </select>
+      </div>
+      <button id="replayBtn" class="ghost-btn">Replay bars</button>
+    </section>
+
+    <section class="kpis reveal" id="kpis"></section>
+
+    <section class="card reveal">
+      <div class="section-head">
+        <h2>Country Ranking</h2>
+        <p id="resultCount"></p>
+      </div>
+      <div id="barChart" class="bar-chart"></div>
+    </section>
+
+    <section class="card reveal">
+      <div class="section-head">
+        <h2>Regional Concentration</h2>
+        <p>Natural gas reserves are concentrated in a small number of countries and regions.</p>
+      </div>
+      <div id="regionGrid" class="region-grid"></div>
+    </section>
+
+    <section class="card reveal insights">
+      <div class="section-head">
+        <h2>Post Highlights</h2>
+      </div>
+      <div class="insight-grid">
+        <article>
+          <h3>Top 3 Dominance</h3>
+          <p id="top3Copy"></p>
+        </article>
+        <article>
+          <h3>EU Dependency Shift</h3>
+          <p>
+            Before Russia's invasion of Ukraine in 2022, roughly 40-45% of EU gas imports came from Russia.
+            By mid-2025, this fell to around 13-19%.
+          </p>
+        </article>
+        <article>
+          <h3>U.S. and China</h3>
+          <p>
+            The United States ranks fifth and China sixth in this list, but both remain central to global demand and trade dynamics.
+          </p>
+        </article>
+        <article>
+          <h3>Regional Roles</h3>
+          <p>
+            Smaller producers like Norway, the UK, and the Netherlands still matter regionally due to infrastructure and proximity to demand centers.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card reveal">
+      <div class="section-head">
+        <h2>Detailed Data Table</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Country</th>
+              <th>Region</th>
+              <th id="reserveHead">Reserves (Tcf)</th>
+            </tr>
+          </thead>
+          <tbody id="dataTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer card reveal">
+      <p><strong>Source:</strong> Visual Capitalist, "Ranked: Natural Gas Reserves by Country" (January 19, 2026), using Energy Institute's Statistical Review of World Energy 2025.</p>
+      <a href="https://www.visualcapitalist.com/ranked-natural-gas-reserves-by-country/" target="_blank" rel="noopener noreferrer">Open original post</a>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
